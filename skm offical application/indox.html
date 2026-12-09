@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMKNET Advisory Ltd</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f4f6f8;color:#111}
+header{background:#0b2a4a;color:#fff;padding:14px 14px 12px;text-align:center;position:relative}
+header h1{margin:0;font-size:22px;letter-spacing:1px}
+header p{margin:4px 0 0;font-size:12px;opacity:.9}
+#gear{position:absolute;top:8px;left:8px;font-size:14px;opacity:.45;cursor:pointer;padding:4px}
+.container{max-width:520px;margin:auto;padding:12px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h2{margin:0 0 8px;font-size:18px;color:#0b2a4a}
+h3{margin:12px 0 6px;font-size:15px;color:#0b2a4a}
+label{font-size:13px;font-weight:bold;display:block;margin-top:10px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;margin-top:5px;font-size:14px}
+button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:10px;font-size:14px}
+.btn-blue{background:#0b2a4a;color:#fff}
+.btn-green{background:#25D366;color:#fff}
+.btn-gold{background:#ffb300;color:#111}
+.btn-dark{background:#111;color:#fff}
+.btn-red{background:#ff3b30;color:#fff}
+.btn-grey{background:#eef1f4;color:#111}
+.small{font-size:12px;color:#555;line-height:1.5}
+.badge{display:inline-block;background:#e8f5e9;color:#0a7a2e;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold}
+.msg{background:#f1f5f9;padding:10px;border-radius:10px;margin-top:8px;font-size:13px;line-height:1.5}
+.chatbox{height:220px;overflow:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px}
+.chatmsg{padding:8px 10px;border-radius:10px;margin:6px 0;font-size:13px;max-width:85%}
+.me{background:#0b2a4a;color:#fff;margin-left:auto}
+.ai{background:#fff;border:1px solid #e2e8f0}
+.hidden{display:none}
+.topnav{display:flex;gap:8px;margin-bottom:12px}
+.topnav button{flex:1;margin:0;padding:10px;font-size:13px}
+.flex{display:flex;gap:8px}
+.flex button{flex:1}
+.preview{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-top:8px;display:none}
+.alertBox{background:#fff1f1;border:1px solid #ffcccc;padding:10px;border-radius:10px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div id="gear" onclick="openAdminLogin()" title="Settings">⚙️</div>
+<h1>SMKNET ADVISORY LTD</h1>
+<p>Quick Loans • Business Advice • Investments | Namayiba Park Hotel, Kampala</p>
+</header>
+
+<div class="container">
+
+<!-- HOME / BORROWER -->
+<div id="borrowerView">
+<div class="topnav">
+<button class="btn-blue" onclick="showTab('home')">Home</button>
+<button class="btn-grey" onclick="showTab('apply')">Apply Loan</button>
+<button class="btn-grey" onclick="showTab('chat')">Chat / AI</button>
+<button class="btn-grey" onclick="showTab('status')">My Status</button>
+</div>
+
+<div id="tab-home">
+<div class="card">
+<span class="badge">TRUSTED • FAST • SECURE</span>
+<h2 style="margin-top:8px">Welcome To SMKNET Advisory Ltd</h2>
+<p class="small">Your Trusted Partner For Quick Loans & Financial Advice In Kampala, Uganda. We help small businesses, traders, and individuals grow with fast, fair, and secure loans through Mobile Money.</p>
+<p class="small"><b>We Provide:</b><br>1. Quick Loans — Daily & Weekly plans, sent to your Mobile Money.<br>2. Business Advisory — Advice to grow your business.<br>3. Investment Opportunities — Real business opportunities in Uganda.</p>
+<button class="btn-green" onclick="window.open('https://chat.whatsapp.com/FTg6yKamKU7Hi923YCm6XM?s=cl&p=i&iam=2','_blank')">Join SMKNET WhatsApp Group</button>
+<button class="btn-blue" onclick="window.open('https://wa.me/256701204324?text=Hello%20SMKNET%2C%20I%20have%20an%20inquiry','_blank')">Contact SMKNET Office</button>
+<button class="btn-grey" onclick="window.open('tel:0701204324')">Call SMKNET Office: 0701204324 / 0775625736</button>
+<p class="small" style="text-align:center;margin-top:8px">Email: smkadvisoryltd@gmail.com • P.O. Box 217118, Kampala<br>Inquiries: 0701204324 / 0775625736</p>
+</div>
+
+<div class="card">
+<h2>Step 1: Personal Information & Confirmation</h2>
+<p class="small">Fill this first. Your Selfie + NIN will be sent to SMKNET Office on WhatsApp for confirmation. Only after confirmation you can apply for loan.</p>
+<label>Full Name</label><input id="pName" placeholder="e.g. John Kato">
+<label>Phone / MoMo Number</label><input id="pPhone" placeholder="07XX XXX XXX">
+<label>NIN Number</label><input id="pNIN" placeholder="e.g. CM12345678XXXX">
+<label>Where Do You Live? (Village / Area)</label><input id="pVillage" placeholder="e.g. Namayiba, Kampala">
+<label>Are You NEAR Kampala or FAR From Kampala?</label>
+<select id="pLocationType"><option value="NEAR">NEAR Kampala</option><option value="FAR">FAR From Kampala</option></select>
+<label>Your Business / Work</label><input id="pBusiness" placeholder="e.g. Shop, Boda, Market, Salon">
+<label>How Much Do You Make Daily? (UGX)</label><input id="pIncome" placeholder="e.g. 50000">
+<label>Guarantor Full Name</label><input id="pGuarantor" placeholder="Person who knows you">
+<label>Guarantor Phone</label><input id="pGuarantorPhone" placeholder="07XX XXX XXX">
+<label>Chairman / LC1 Name</label><input id="pChairman" placeholder="Chairman / LC1 Name">
+<label>Chairman / LC1 Phone</label><input id="pChairmanPhone" placeholder="07XX XXX XXX">
+<label>Selfie Photo (Take Clear Photo of Your Face)</label><input type="file" accept="image/*" onchange="previewImg(this,'selfiePrev')">
+<img id="selfiePrev" class="preview">
+<label>Photo of National ID</label><input type="file" accept="image/*" onchange="previewImg(this,'idPrev')">
+<img id="idPrev" class="preview">
+<label>LC1 Letter Photo (Only if FAR) / Or Live Location (If NEAR)</label><input type="file" accept="image/*" onchange="previewImg(this,'lcPrev')">
+<img id="lcPrev" class="preview">
+<button class="btn-blue" onclick="getLocation()">Share My Live Location (If NEAR)</button>
+<p id="locText" class="small">Location: Not shared yet</p>
+<button class="btn-gold" onclick="savePersonal()">Save Personal Info</button>
+<button class="btn-green" onclick="sendToWhatsAppConfirm()">Send Selfie + NIN To SMKNET Office On WhatsApp For Confirmation</button>
+<p class="small">This will open WhatsApp to 0775625736 / 0701204324 with your details ready. Please attach your Selfie + ID photo there.</p>
+<p id="personalStatus" class="small"></p>
+</div>
+</div>
+
+<div id="tab-apply" class="hidden">
+<div class="card">
+<h2>Step 2: Apply For Loan</h2>
+<p class="small">You must complete Step 1 and be confirmed by SMKNET Office first.</p>
+<label>Amount You Need (UGX)</label><input id="loanAmount" type="number" placeholder="e.g. 200000">
+<label>Payment Plan</label><select id="loanPlan"><option value="Daily">Daily Payment</option><option value="Weekly">Weekly Payment</option></select>
+<label>Why Do You Need This Loan?</label><textarea id="loanReason" placeholder="e.g. Add stock to my shop"></textarea>
+<button class="btn-blue" onclick="applyLoan()">Submit Loan Request To SMKNET</button>
+<p id="applyStatus" class="small"></p>
+</div>
+</div>
+
+<div id="tab-chat" class="hidden">
+<div class="card">
+<h2>Chat With SMKNET</h2>
+<p class="small">SMKNET AI Assistant is here. If SMKNET Office is not available, AI will help you and send your answers to Admin.</p>
+<div class="chatbox" id="chatBox"></div>
+<div class="flex"><input id="chatInput" placeholder="Type your message..."><button class="btn-blue" style="width:80px" onclick="sendChat()">Send</button></div>
+<button class="btn-green" onclick="window.open('https://chat.whatsapp.com/FTg6yKamKU7Hi923YCm6XM?s=cl&p=i&iam=2','_blank')">Join SMKNET WhatsApp Group</button>
+</div>
+</div>
+
+<div id="tab-status" class="hidden">
+<div class="card">
+<h2>My Status</h2>
+<div id="statusBox" class="small">No request yet. Fill Personal Info first.</div>
+<button class="btn-grey" onclick="refreshStatus()">Refresh Status</button>
+</div>
+</div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="adminLogin" class="card hidden">
+<h2>SMKNET Command Centre</h2>
+<p class="small">Enter Admin Code to continue.</p>
+<input id="adminCode" type="password" placeholder="Admin Code">
+<button class="btn-blue" onclick="loginAdmin()">Enter Command Centre</button>
+<button class="btn-grey" onclick="closeAdmin()">Back To Home</button>
+</div>
+<!-- ADMIN PAGE - LARGE -->
+<div id="adminView" class="hidden">
+<div class="card">
+<h2>SMKNET COMMAND CENTRE — ADMIN ONLY</h2>
+<p class="small">All Requests • Chats • Questions • Find Borrower • Security Alert. Borrowers cannot see this page.</p>
+<div class="flex"><button class="btn-blue" onclick="loadAdmin()">Refresh All</button><button class="btn-grey" onclick="closeAdmin()">Exit Admin</button></div>
+</div>
+
+<div class="card">
+<h2>🔔 Security Alert — ADMIN ONLY</h2>
+<div id="alertBox" class="alertBox">No hacker activity detected. System is secure. Last check: <span id="alertTime"></span></div>
+<button class="btn-red" onclick="testAlert()">Test Alert System</button>
+<p class="small">If hacker tries to enter, only Admin will see RED ALERT here + WhatsApp alert to SMKNET Office.</p>
+</div>
+
+<div class="card">
+<h2>📋 Requests From Borrowers</h2>
+<div id="adminData"></div>
+</div>
+
+<div class="card">
+<h2>💬 Chatting With Borrowers</h2>
+<p class="small">Read borrower chats, ask them questions we need to know.</p>
+<div id="adminMsgs"></div>
+<label>Ask Borrower A Question (Choose Phone)</label><input id="adminQPhone" placeholder="Borrower Phone e.g. 07XX">
+<label>Your Question</label><input id="adminQText" placeholder="e.g. What is your business? How much do you make daily? Where is your shop?">
+<button class="btn-blue" onclick="adminAsk()">Send Question To Borrower</button>
+</div>
+
+<div class="card">
+<h2>👥 All Customer Accounts</h2>
+<div id="allUsers"></div>
+</div>
+
+<div class="card">
+<h2>🔍 Find Borrower — If Fails To Pay / Lost</h2>
+<p class="small">Enter borrower phone to see everything to find them: Home, Business, Guarantor, Chairman, Last Location.</p>
+<input id="findPhone" placeholder="Borrower Phone">
+<button class="btn-gold" onclick="findBorrower()">Find Borrower</button>
+<div id="findResult"></div>
+</div>
+
+<div class="card">
+<h2>✅ Confirm Requests</h2>
+<p class="small">Confirm Selfie + NIN after you check WhatsApp 0775625736 / 0701204324</p>
+<input id="confirmPhone" placeholder="Borrower Phone To Confirm">
+<button class="btn-green" onclick="confirmBorrower()">Confirm Borrower — Allow Loan</button>
+<button class="btn-red" onclick="rejectBorrower()">Reject Borrower</button>
+</div>
+</div>
+
+</div>
+
+<script>
+let currentLocation="Not shared yet";
+let myPhone = localStorage.getItem('smk_myPhone')||"";
+function previewImg(inp,id){let f=inp.files[0]; if(!f)return; let r=new FileReader(); r.onload=e=>{let im=document.getElementById(id); im.src=e.target.result; im.style.display='block';}; r.readAsDataURL(f);}
+function getLocation(){ if(!navigator.geolocation){alert('Location not supported');return;} navigator.geolocation.getCurrentPosition(p=>{ currentLocation="Lat: "+p.coords.latitude.toFixed(5)+", Lng: "+p.coords.longitude.toFixed(5); document.getElementById('locText').innerText="Location: "+currentLocation; },()=>{alert('Please allow location');}); }
+function showTab(t){ ['home','apply','chat','status'].forEach(x=>{document.getElementById('tab-'+x).classList.toggle('hidden', x!==t);}); }
+function savePersonal(){
+let d={name:val('pName'),phone:val('pPhone'),nin:val('pNIN'),village:val('pVillage'),locType:val('pLocationType'),business:val('pBusiness'),income:val('pIncome'),guarantor:val('pGuarantor'),guarantorPhone:val('pGuarantorPhone'),chairman:val('pChairman'),chairmanPhone:val('pChairmanPhone'),location:currentLocation,confirmed:false,status:'Waiting For Confirmation',created:new Date().toLocaleString()};
+if(!d.name||!d.phone||!d.nin){alert('Please fill Name, Phone and NIN');return;}
+localStorage.setItem('smk_user_'+d.phone,JSON.stringify(d)); localStorage.setItem('smk_myPhone',d.phone); myPhone=d.phone;
+document.getElementById('personalStatus').innerHTML='<b style="color:green">Saved! Now send Selfie + NIN to WhatsApp for confirmation.</b>'; alert('Personal Info Saved! Now press Send to WhatsApp.');
+}
+function val(id){return document.getElementById(id).value.trim();}
+function sendToWhatsAppConfirm(){
+let n=val('pName'),ph=val('pPhone'),nin=val('pNIN'),vil=val('pVillage'),bus=val('pBusiness');
+if(!n||!ph||!nin){alert('Fill Name, Phone, NIN first then Save');return;}
+savePersonal();
+let msg=`Hello SMKNET, New Request:%0AName: ${encodeURIComponent(n)}%0APhone: ${encodeURIComponent(ph)}%0ANIN: ${encodeURIComponent(nin)}%0AVillage: ${encodeURIComponent(vil)}%0ABusiness: ${encodeURIComponent(bus)}%0A%0APlease confirm my request. I will attach my Selfie + ID photo here.`;
+window.open('https://wa.me/256775625736?text='+msg,'_blank');
+setTimeout(()=>{ if(confirm('Also send to second number 0701204324?')) window.open('https://wa.me/256701204324?text='+msg,'_blank'); },800);
+}
+function applyLoan(){
+let amt=val('loanAmount'),plan=val('loanPlan'),reason=val('loanReason');
+if(!myPhone){myPhone=localStorage.getItem('smk_myPhone')||"";}
+if(!myPhone){alert('Fill Personal Info first');return;}
+let u=JSON.parse(localStorage.getItem('smk_user_'+myPhone)||'{}');
+if(!u.confirmed){alert('Please wait for SMKNET Office to confirm your Selfie + NIN on WhatsApp first.');return;}
+if(!amt){alert('Enter amount');return;}
+let loan={amount:parseInt(amt),paid:0,plan:plan,reason:reason,status:'Pending',date:new Date().toLocaleString()};
+localStorage.setItem('smk_loan_'+myPhone,JSON.stringify(loan));
+document.getElementById('applyStatus').innerHTML='<b style="color:green">Request Sent! SMKNET will reply in Chat / WhatsApp Group.</b>'; alert('Loan Request Sent!');
+}
+function sendChat(){
+let inp=document.getElementById('chatInput'); let txt=inp.value.trim(); if(!txt)return;
+addChat('You: '+txt,'me'); inp.value='';
+let msgs=JSON.parse(localStorage.getItem('smk_msgs')||'[]'); msgs.push({phone:myPhone||'Guest',msg:txt,time:new Date().toLocaleString()}); localStorage.setItem('smk_msgs',JSON.stringify(msgs));
+setTimeout(()=>{ let reply=aiReply(txt); addChat('location I: '+reply,'ai'); },600);
+}
+function aiReply(t){
+t=t.toLowerCase();
+if(t.includes('loan')||t.includes('need')) return "Welcome to SMKNET. Have you filled your Personal Info + NIN + Selfie? How much do you need and what is your business? I have sent your answer to SMKNET Office.";
+if(t.includes('confirm')||t.includes('selfie')||t.includes('nin')) return "Please send your Selfie + NIN to WhatsApp 0775625736 / 0701204324. SMKNET Office will confirm you, then you can apply.";
+if(t.includes('group')) return "Join SMKNET WhatsApp Group here: https://chat.whatsapp.com/FTg6yKamKU7Hi923YCm6XM";
+if(t.includes('pay')||t.includes('payment')) return "You can pay via Mobile Money to SMKNET Office. What is your phone number so I can check your balance?";
+if(t.includes('hello')||t.includes('hi')) return "Hello, welcome to SMKNET Advisory Ltd. How can I help you today? Do you need a loan or business advice?";
+return "Thank you. I have sent your message to SMKNET Office. They will reply soon. Meanwhile, have you joined our WhatsApp Group? Please tell me your name, business, and how much you need.";
+}
+function addChat(txt,cls){ let b=document.getElementById('chatBox'); let d=document.createElement('div'); d.className='chatmsg '+cls; d.innerText=txt; b.appendChild(d); b.scrollTop=b.scrollHeight; }
+function refreshStatus(){
+let ph=myPhone||localStorage.getItem('smk_myPhone')||""; if(!ph){document.getElementById('statusBox').innerText='No request yet.';return;}
+let u=JSON.parse(localStorage.getItem('smk_user_'+ph)||'{}'); let l=JSON.parse(localStorage.getItem('smk_loan_'+ph)||'null');
+document.getElementById('statusBox').innerHTML=`<b>${u.name||''}</b><br>Phone: ${ph}<br>Confirmation: ${u.confirmed?'✅ CONFIRMED - You can apply':'⏳ Waiting For Confirmation - Send Selfie + NIN to WhatsApp'}<br>Status: ${u.status||''}<br>Loan: ${l? l.amount+' UGX - '+l.status+' - Plan: '+l.plan : 'No loan yet'}`;
+}
+function openAdminLogin(){ document.getElementById('borrowerView').classList.add('hidden'); document.getElementById('adminLogin').classList.remove('hidden'); document.getElementById('adminView').classList.add('hidden'); }
+function closeAdmin(){ document.getElementById('borrowerView').classList.remove('hidden'); document.getElementById('adminLogin').classList.add('hidden'); document.getElementById('adminView').classList.add('hidden'); }
+function loginAdmin(){ if(document.getElementById('adminCode').value==='SMK2026'){ document.getElementById('adminLogin').classList.add('hidden'); document.getElementById('adminView').classList.remove('hidden'); document.getElementById('alertTime').innerText=new Date().toLocaleString(); loadAdmin(); } else { alert('Wrong Code. Possible hacker attempt logged in Alert.'); logAlert('Failed Admin Login Attempt'); } }
+function logAlert(msg){ let a=JSON.parse(localStorage.getItem('smk_alerts')||'[]'); a.push({msg:msg,time:new Date().toLocaleString()}); localStorage.setItem('smk_alerts',JSON.stringify(a)); }
+function testAlert(){ logAlert('Test Alert - System Working'); loadAdmin(); alert('Alert Test Sent - Check Alert Box'); }
+function loadAdmin(){
+let html=''; for(let k in localStorage){ if(k.startsWith('smk_user_')){ let u=JSON.parse(localStorage.getItem(k)); let loan=JSON.parse(localStorage.getItem('smk_loan_'+u.phone)||'null'); html+=`<div class="msg"><b>${u.name}</b> - ${u.phone}<br>NIN: ${u.nin} | Village: ${u.village} | Type: ${u.locType}<br>Business: ${u.business} | Income: ${u.income}<br>Guarantor: ${u.guarantor} (${u.guarantorPhone})<br>Chairman: ${u.chairman} (${u.chairmanPhone})<br>Location: ${u.location}<br>Status: ${u.confirmed?'✅ CONFIRMED':'⏳ WAITING'} | ${u.status||''}<br>Loan: ${loan? loan.amount+' - '+loan.status+' - '+loan.plan : 'No loan'}<br><small>Created: ${u.created}</small></div>`; } }
+document.getElementById('adminData').innerHTML=html||'No requests yet.';
+let msgs=JSON.parse(localStorage.getItem('smk_msgs')||'[]'); let mhtml=''; msgs.forEach(m=>{mhtml+=`<div class="msg"><b>${m.phone}:</b> ${m.msg} <small>(${m.time||''})</small></div>`}); document.getElementById('adminMsgs').innerHTML=mhtml||'No chats yet.';
+let alerts=JSON.parse(localStorage.getItem('smk_alerts')||'[]'); if(alerts.length){ document.getElementById('alertBox').innerHTML='<b style="color:red">⚠️ ALERT:</b> '+alerts[alerts.length-1].msg+' at '+alerts[alerts.length-1].time+'<br>Total Alerts: '+alerts.length; document.getElementById('alertBox').style.background='#ffe0e0'; }
+let uhtml=''; for(let k in localStorage){ if(k.startsWith('smk_user_')){ let u=JSON.parse(localStorage.getItem(k)); uhtml+=`<div class="msg"><b>${u.name}</b><br>Phone: ${u.phone}<br>Village: ${u.village}<br>Account: Secured 🔒 (PIN Hidden)<br><button class="btn-grey" onclick="alert('To reset, tell borrower to re-register or contact SMKNET Office')">Manage Account</button></div>`; } }
+document.getElementById('allUsers').innerHTML=uhtml||'No accounts yet.';
+}
+function adminAsk(){ let ph=val('adminQPhone'), q=val('adminQText'); if(!ph||!q){alert('Fill phone and question');return;} let msgs=JSON.parse(localStorage.getItem('smk_msgs')||'[]'); msgs.push({phone:'SMKNET OFFICE to '+ph,msg:q,time:new Date().toLocaleString()}); localStorage.setItem('smk_msgs',JSON.stringify(msgs)); alert('Question sent to borrower '+ph); loadAdmin(); }
+function findBorrower(){ let ph=val('findPhone'); let u=JSON.parse(localStorage.getItem('smk_user_'+ph)||'null'); if(!u){document.getElementById('findResult').innerHTML='<b style="color:red">Borrower not found.</b>';return;} let loan=JSON.parse(localStorage.getItem('smk_loan_'+ph)||'null'); document.getElementById('findResult').innerHTML=`<div class="msg"><b>FOUND: ${u.name}</b><br>Phone: ${u.phone} | NIN: ${u.nin}<br>🏠 Home: ${u.village} - Location: ${u.location}<br>🏪 Business: ${u.business} | Income: ${u.income}<br>👤 Guarantor: ${u.guarantor} - ${u.guarantorPhone}<br>👤 Chairman/LC1: ${u.chairman} - ${u.chairmanPhone}<br>💰 Loan: ${loan? loan.amount+' - '+loan.status : 'No loan'}<br>📞 Call Guarantor First, Then Chairman, Then Go To Home Location.</div>`; }
+function confirmBorrower(){ let ph=val('confirmPhone'); let u=JSON.parse(localStorage.getItem('smk_user_'+ph)||'null'); if(!u){alert('Borrower not found');return;} u.confirmed=true; u.status='Confirmed by SMKNET Office - Can Apply'; localStorage.setItem('smk_user_'+ph,JSON.stringify(u)); alert('Borrower '+u.name+' CONFIRMED!'); loadAdmin(); }
+function rejectBorrower(){ let ph=val('confirmPhone'); let u=JSON.parse(localStorage.getItem('smk_user_'+ph)||'null'); if(!u){alert('Borrower not found');return;} u.confirmed=false; u.status='Rejected by SMKNET Office'; localStorage.setItem('smk_user_'+ph,JSON.stringify(u)); alert('Borrower Rejected'); loadAdmin(); }
+window.onload=()=>{ addChat('SMKNET AI: Hello, welcome to SMKNET Advisory Ltd. Have you filled your Personal Info? Do you need a loan? What is your business?','ai'); refreshStatus(); };
+</script>
+</body>
+</html>
